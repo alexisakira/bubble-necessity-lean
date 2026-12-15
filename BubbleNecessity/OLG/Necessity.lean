@@ -223,7 +223,61 @@ structure HTAssumption (G w : ℝ) (f : ℝ × ℝ → ℝ) : Prop where
 `G̲ = G`. -/
 theorem HTAssumption.toAssumption {G w : ℝ} {f : ℝ × ℝ → ℝ} (h : E.HTAssumption G w f) :
     E.Assumption ∧ E.autarkyRate = (f (1, G * w) : EReal) ∧ E.lowerGrowth = (G : EReal) := by
-  sorry
+  have hGbdd : BddAbove (range E.G) := h.tendsto_G.bddAbove_range
+  have hwbdd : BddAbove (range E.w) := h.tendsto_w.bddAbove_range
+  have hGlim : E.lowerGrowth = (G : EReal) := (EReal.tendsto_coe.2 h.tendsto_G).liminf_eq
+  refine ⟨⟨hGbdd, hwbdd, ?_, h.f_cont_t, ?_, ?_⟩, ?_, hGlim⟩
+  · -- `liminf G_t = G > 0`
+    show (0 : EReal) < E.lowerGrowth
+    rw [hGlim]
+    exact_mod_cast h.G_pos
+  · -- eventually `f_t ≤ max_K f + 1` on `K`
+    intro K hK hKc
+    obtain ⟨M, hM⟩ := hKc.bddAbove_image (h.f_cont.mono hK)
+    obtain ⟨T, hT⟩ := eventually_atTop.1
+      (Metric.tendstoUniformlyOn_iff.1 (h.f_unif K hK hKc) 1 one_pos)
+    refine ⟨M + 1, T, fun t ht x hx => ?_⟩
+    have h1 := hT t ht x hx
+    have h2 : f x ≤ M := hM ⟨x, hx, rfl⟩
+    rw [Real.dist_eq] at h1
+    linarith [(abs_sub_lt_iff.1 h1).2]
+  · -- `f` is uniformly continuous on `K`, and `f_t` is uniformly close to `f`
+    intro K hK hKc η hη
+    obtain ⟨δ, hδ, hδK⟩ := Metric.uniformContinuousOn_iff.1
+      (hKc.uniformContinuousOn_of_continuous (h.f_cont.mono hK)) (η / 3) (by positivity)
+    obtain ⟨T, hT⟩ := eventually_atTop.1
+      (Metric.tendstoUniformlyOn_iff.1 (h.f_unif K hK hKc) (η / 3) (by positivity))
+    refine ⟨δ / 2, by positivity, T, fun t ht x hx y hy h1 h2 => ?_⟩
+    have hxy : dist x y < δ := by
+      rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq]
+      exact lt_of_le_of_lt (max_le h1 h2) (by linarith)
+    have a1 := hδK x hx y hy hxy
+    have a2 := hT t ht x hx
+    have a3 := hT t ht y hy
+    rw [Real.dist_eq] at a1 a2 a3
+    obtain ⟨b1, b2⟩ := abs_sub_lt_iff.1 a1
+    obtain ⟨b3, b4⟩ := abs_sub_lt_iff.1 a2
+    obtain ⟨b5, b6⟩ := abs_sub_lt_iff.1 a3
+    rw [abs_le]
+    constructor <;> linarith
+  · -- `f_t(1, G_t w_{t+1}) → f(1, G w)`
+    obtain ⟨Gb, hGb⟩ := hGbdd
+    obtain ⟨wb, hwb⟩ := hwbdd
+    have hGb0 : 0 ≤ Gb := (E.G_pos 0).le.trans (hGb ⟨0, rfl⟩)
+    set s : Set (ℝ × ℝ) := Icc 1 1 ×ˢ Icc 0 (Gb * wb) with hs_def
+    have hs : s ⊆ dom := fun x hx => ⟨lt_of_lt_of_le one_pos hx.1.1, hx.2.1⟩
+    have hsc : IsCompact s := isCompact_Icc.prod isCompact_Icc
+    have hx : ((1 : ℝ), G * w) ∈ dom :=
+      ⟨show (0 : ℝ) < 1 from one_pos, show (0 : ℝ) ≤ G * w from mul_nonneg h.G_pos.le h.w_nonneg⟩
+    have hcont : ContinuousWithinAt f s ((1 : ℝ), G * w) := (h.f_cont _ hx).mono hs
+    have hg : Tendsto (fun t => ((1 : ℝ), E.G t * E.w (t + 1))) atTop (𝓝[s] ((1 : ℝ), G * w)) := by
+      refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun t => ?_⟩
+      · exact tendsto_const_nhds.prodMk_nhds
+          (h.tendsto_G.mul (h.tendsto_w.comp (tendsto_add_atTop_nat 1)))
+      · exact ⟨⟨le_rfl, le_rfl⟩, mul_nonneg (E.G_pos t).le (E.w_nonneg _),
+          mul_le_mul (hGb ⟨t, rfl⟩) (hwb ⟨t + 1, rfl⟩) (E.w_nonneg _) hGb0⟩
+    have hlim := (h.f_unif s hs hsc).tendsto_comp hcont hg
+    exact (EReal.tendsto_coe.2 hlim).limsup_eq
 
 /-- **Theorem 2 of HT.** Under Assumptions 1–3 of HT, if `f(1, Gw) < G_d < G`, then all
 equilibria are asymptotically bubbly. -/

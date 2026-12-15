@@ -12,7 +12,7 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | `G_d` lemmas | `lt_Gd_iff`, `Gd_le_of_le_pow`, `exists_le_pow_of_Gd_lt`, `isBubbly_of_summable` | Done |
 | Note Lemma 5.1 | `OLGEconomy.low_rate` | Done |
 | Note Theorem 2 (OLG necessity) | `OLGEconomy.bubble_necessity` | Done (uses `G_t` where the note has `G_{t+1}`, see `autarkyRate`) |
-| HT Theorem 2 | `OLGEconomy.HT_theorem_2`, `HTAssumption.toAssumption` | Derived from Theorem 2 of the note; needs `toAssumption` |
+| HT Theorem 2 | `OLGEconomy.HT_theorem_2`, `HTAssumption.toAssumption` | Done (derived from Theorem 2 of the note) |
 | Note Theorem 1 (corrected Theorem 5 of HT) | `BewleyEconomy.bubble_necessity` | Stated |
 | Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Stated |
 | Note Lemma 3.1 (sufficiency in the Bewley model) | `Bewley/Optimality.lean` | To do |
