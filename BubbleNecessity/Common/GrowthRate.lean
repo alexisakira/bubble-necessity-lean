@@ -91,11 +91,14 @@ lemma Gd_le_of_le_pow {D : ℕ → ℝ} (hD : ∀ t, 0 ≤ D t) {c C : ℝ} (hc 
 
 /-- If `G_d < c`, then `D_t ≤ c'^t` for all large `t`, for some `c' < c`. -/
 lemma exists_le_pow_of_Gd_lt {D : ℕ → ℝ} (hD : ∀ t, 0 ≤ D t) {c : ℝ}
-    (h : Gd D < c) : ∃ c' < c, ∀ᶠ t in atTop, D t ≤ c' ^ t := by
+    (h : Gd D < c) : ∃ c', 0 < c' ∧ c' < c ∧ ∀ᶠ t in atTop, D t ≤ c' ^ t := by
   obtain ⟨c', hGc', hc'c⟩ := EReal.exists_between_coe_real h
-  refine ⟨c', EReal.coe_lt_coe_iff.1 hc'c, ?_⟩
   have hev : ∀ᶠ t in atTop, ((D t ^ ((t : ℝ)⁻¹) : ℝ) : EReal) < c' :=
     eventually_lt_of_limsup_lt hGc' (by isBoundedDefault)
+  obtain ⟨t₁, ht₁⟩ := hev.exists
+  have hc'0 : 0 < c' :=
+    lt_of_le_of_lt (Real.rpow_nonneg (hD t₁) _) (EReal.coe_lt_coe_iff.1 ht₁)
+  refine ⟨c', hc'0, EReal.coe_lt_coe_iff.1 hc'c, ?_⟩
   filter_upwards [hev, eventually_ge_atTop 1] with t ht ht1
   have ht' := EReal.coe_lt_coe_iff.1 ht
   have h0 : 0 ≤ D t ^ ((t : ℝ)⁻¹) := Real.rpow_nonneg (hD t) _

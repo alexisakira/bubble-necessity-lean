@@ -10,8 +10,8 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | HT Lemma 1 (bubble characterization) | `fundValue_lt_iff_summable`, `isBubbleless_iff_not_summable` | Done (from the tirole project) |
 | Note Lemma 2.1 (autarky trap) | `autarky_trap_bound`, `autarky_trap` | Done |
 | `G_d` lemmas | `lt_Gd_iff`, `Gd_le_of_le_pow`, `exists_le_pow_of_Gd_lt`, `isBubbly_of_summable` | Done |
-| Note Lemma 5.1 | `OLGEconomy.low_rate` | Stated |
-| Note Theorem 2 (OLG necessity) | `OLGEconomy.bubble_necessity` | Stated |
+| Note Lemma 5.1 | `OLGEconomy.low_rate` | Done |
+| Note Theorem 2 (OLG necessity) | `OLGEconomy.bubble_necessity` | Done (uses `G_t` where the note has `G_{t+1}`, see `autarkyRate`) |
 | HT Theorem 2 | `OLGEconomy.HT_theorem_2`, `HTAssumption.toAssumption` | Derived from Theorem 2 of the note; needs `toAssumption` |
 | Note Theorem 1 (corrected Theorem 5 of HT) | `BewleyEconomy.bubble_necessity` | Stated |
 | Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Stated |
