@@ -105,6 +105,40 @@ lemma exists_le_pow_of_Gd_lt {D : ℕ → ℝ} (hD : ∀ t, 0 ≤ D t) {c : ℝ}
   have := pow_le_pow_left₀ h0 ht'.le t
   rwa [Real.rpow_inv_natCast_pow (hD t) (by omega)] at this
 
+/-- **Lemma A3 of HT, in general form.** If `G_d < c` and `a_{t+1} / a_t ≥ c` for all large
+`t`, then `∑ D_t / a_t < ∞`. -/
+lemma summable_div_of_Gd_lt {D a : ℕ → ℝ} (hD : ∀ t, 0 ≤ D t) (ha : ∀ t, 0 < a t) {c : ℝ}
+    (hc : Gd D < c) (hg : ∀ᶠ t in atTop, c ≤ a (t + 1) / a t) :
+    Summable fun t => D t / a t := by
+  obtain ⟨c', hc'0, hc'c, hDc⟩ := exists_le_pow_of_Gd_lt hD hc
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hDc.and hg)
+  have hc0 : 0 < c := hc'0.trans hc'c
+  have hgrow : ∀ n, a N * c ^ n ≤ a (N + n) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have h1 := (hN (N + n) (by omega)).2
+      have h2 := ha (N + n)
+      rw [le_div_iff₀ h2] at h1
+      calc a N * c ^ (n + 1) = c * (a N * c ^ n) := by ring
+        _ ≤ c * a (N + n) := mul_le_mul_of_nonneg_left ih hc0.le
+        _ ≤ a (N + (n + 1)) := by rw [← add_assoc]; linarith
+  rw [← summable_nat_add_iff N]
+  have hq : Summable fun n : ℕ => c' ^ N / a N * (c' / c) ^ n :=
+    (summable_geometric_of_lt_one (div_nonneg hc'0.le hc0.le)
+      ((div_lt_one hc0).2 hc'c)).mul_left _
+  refine hq.of_nonneg_of_le (fun n => div_nonneg (hD _) (ha _).le) fun n => ?_
+  have hDn := (hN (n + N) (by omega)).1
+  have haN := ha N
+  have han := hgrow n
+  rw [add_comm N n] at han
+  calc D (n + N) / a (n + N) ≤ c' ^ (n + N) / (a N * c ^ n) :=
+        div_le_div₀ (by positivity) hDn (by positivity) han
+    _ = c' ^ N / a N * (c' / c) ^ n := by
+        rw [pow_add, div_pow]
+        field_simp
+
 /-- The gross return is positive when prices are positive. -/
 lemma grossReturn_pos {D P : ℕ → ℝ} (hD : ∀ t, 0 ≤ D t) (hP : ∀ t, 0 < P t) (t : ℕ) :
     0 < grossReturn D P t := by

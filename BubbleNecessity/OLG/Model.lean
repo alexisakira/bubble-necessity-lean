@@ -92,40 +92,10 @@ lemma G_mul_w (t : ℕ) : E.G t * E.w (t + 1) = E.b (t + 1) / E.a t := by
 /-- **Lemma A3 of HT.** If `G_d < G̲`, then `∑ D_t / a_t < ∞`. -/
 lemma summable_D_div_a (hG : Gd E.D < E.lowerGrowth) : Summable fun t => E.D t / E.a t := by
   obtain ⟨c, hc1, hc2⟩ := EReal.exists_between_coe_real hG
-  obtain ⟨c', hc'0, hc'c, hD⟩ := exists_le_pow_of_Gd_lt E.D_nonneg hc1
-  have hGev : ∀ᶠ t in atTop, c < E.G t :=
+  have hGev : ∀ᶠ t in atTop, c ≤ E.a (t + 1) / E.a t :=
     (eventually_lt_of_lt_liminf hc2 (by isBoundedDefault)).mono fun t ht =>
-      EReal.coe_lt_coe_iff.1 ht
-  obtain ⟨N, hN⟩ := eventually_atTop.1 (hD.and hGev)
-  have hc0 : 0 < c := hc'0.trans hc'c
-  have ha : ∀ n, E.a N * c ^ n ≤ E.a (N + n) := by
-    intro n
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      have h1 := (hN (N + n) (by omega)).2
-      have h2 := E.a_pos (N + n)
-      have h3 : c * E.a (N + n) ≤ E.a (N + n + 1) := by
-        unfold G at h1
-        rw [lt_div_iff₀ h2] at h1
-        linarith
-      calc E.a N * c ^ (n + 1) = c * (E.a N * c ^ n) := by ring
-        _ ≤ c * E.a (N + n) := mul_le_mul_of_nonneg_left ih hc0.le
-        _ ≤ E.a (N + (n + 1)) := by rw [← add_assoc]; exact h3
-  rw [← summable_nat_add_iff N]
-  have hq : Summable fun n : ℕ => c' ^ N / E.a N * (c' / c) ^ n :=
-    (summable_geometric_of_lt_one (div_nonneg hc'0.le hc0.le)
-      ((div_lt_one hc0).2 hc'c)).mul_left _
-  refine hq.of_nonneg_of_le (fun n => div_nonneg (E.D_nonneg _) (E.a_pos _).le) fun n => ?_
-  have hDn := (hN (n + N) (by omega)).1
-  have haN := E.a_pos N
-  have han := ha n
-  rw [add_comm N n] at han
-  calc E.D (n + N) / E.a (n + N) ≤ c' ^ (n + N) / (E.a N * c ^ n) :=
-        div_le_div₀ (by positivity) hDn (by positivity) han
-    _ = c' ^ N / E.a N * (c' / c) ^ n := by
-        rw [pow_add, div_pow]
-        field_simp
+      (EReal.coe_lt_coe_iff.1 ht).le
+  exact summable_div_of_Gd_lt E.D_nonneg E.a_pos hc1 hGev
 
 end OLGEconomy
 

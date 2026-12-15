@@ -49,7 +49,12 @@ structure BewleyEconomy where
 
 namespace BewleyEconomy
 
+instance (E : BewleyEconomy) : IsProbabilityMeasure E.μ := E.isProb
+
 variable (E : BewleyEconomy)
+
+/-- Almost every shock lies in `[θ_L, θ_H]`. -/
+lemma ae_mem : ∀ᵐ θ ∂E.μ, θ ∈ Icc E.θL E.θH := ae_iff.2 E.support
 
 /-- The liquidity premium `ℛ(θ̄) = ∫ max{1, θ / θ̄} dF(θ)`, eq. (35) of HT. -/
 noncomputable def liq (θbar : ℝ) : ℝ := ∫ θ, max 1 (θ / θbar) ∂E.μ
