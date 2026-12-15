@@ -1,0 +1,43 @@
+# Roadmap
+
+Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
+`PaperResults.lean` shows only the standard axioms.
+
+## Status
+
+| Result | Lean | Status |
+|---|---|---|
+| HT Lemma 1 (bubble characterization) | `fundValue_lt_iff_summable`, `isBubbleless_iff_not_summable` | Done (from the tirole project) |
+| Note Lemma 2.1 (autarky trap) | `autarky_trap_bound`, `autarky_trap` | Done |
+| `G_d` lemmas | `lt_Gd_iff`, `Gd_le_of_le_pow`, `exists_le_pow_of_Gd_lt`, `isBubbly_of_summable` | Done |
+| Note Lemma 5.1 | `OLGEconomy.low_rate` | Stated |
+| Note Theorem 2 (OLG necessity) | `OLGEconomy.bubble_necessity` | Stated |
+| HT Theorem 2 | `OLGEconomy.HT_theorem_2`, `HTAssumption.toAssumption` | Derived from Theorem 2 of the note; needs `toAssumption` |
+| Note Theorem 1 (corrected Theorem 5 of HT) | `BewleyEconomy.bubble_necessity` | Stated |
+| Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Stated |
+| Note Lemma 3.1 (sufficiency in the Bewley model) | `Bewley/Optimality.lean` | To do |
+| HT Proposition 4 (Bewley equilibrium system) | `Bewley/Optimality.lean` | To do (may stay as a definition) |
+| Note Lemma 4.1 (optimality of the young) | `OLG/Utility.lean` | To do |
+| HT Theorem 1 (existence), with the note's repairs | `OLG/Existence.lean` | To do |
+
+## Modeling choices to confirm
+
+1. **Growth rates in `EReal`.** `G_d = limsup D_t^{1/t}`, `G̲ = liminf G_t`, the autarky
+   rate `R = limsup f_t(1, G_{t+1} w_{t+1})`, and `G = liminf A_t^{1/(γt)}` are `EReal`-valued
+   (the real `limsup` is a junk value for unbounded sequences). The conditions `R < G_d < G`
+   are stated literally.
+2. **OLG in reduced form.** The forward rate functions `f_t = 1/M_t(a_t ·, a_t ·)` are the
+   primitive, with `f_t ≥ 0`. Equilibrium prices are sequences with `0 ≤ P_t ≤ a_t` and,
+   when `P_t < a_t`, `f_t(1 - p_t, z_t) P_t = P_{t+1} + D_{t+1}` (eq. (14) of HT). The case
+   `P_t = a_t` of (14) is not imposed, which makes the necessity theorem slightly stronger.
+   The link to utility functions (Assumption 1 of HT, Lemma 4.1 of the note) comes later.
+3. **Uniformity.** The necessity theorems give `ε` (or `m`) and `T` before the equilibrium,
+   as in the note: `∃ ε T, ∀ P, equilibrium → ∀ t ≥ T, P_t ≥ ε a_t`.
+4. **Bubbly** (Definition 1 of HT) is stated for positive prices, with the gross return
+   `R_{t+1} = (P_{t+1} + D_{t+1}) / P_t` in place of Arrow–Debreu prices. The theorems prove
+   positivity.
+5. **Bewley model.** The shock distribution `F` is a probability measure on `ℝ` with
+   `μ([θ_L, θ_H]ᶜ) = 0`. An equilibrium path is a pair `(P_t, θ̄_t)` with
+   `θ̄_t ∈ [θ_L, θ_H]`, (36) of HT, and (34a) of HT in the form
+   `A_{t+1} P_t = β A_t ℛ(θ̄_t)(P_{t+1} + D_{t+1})`. Agents' optimization (Proposition 4 of
+   HT, Lemma 3.1 of the note) is a later layer.
