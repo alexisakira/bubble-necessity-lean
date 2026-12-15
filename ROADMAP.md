@@ -14,7 +14,7 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | Note Theorem 2 (OLG necessity) | `OLGEconomy.bubble_necessity` | Done (uses `G_t` where the note has `G_{t+1}`, see `autarkyRate`) |
 | HT Theorem 2 | `OLGEconomy.HT_theorem_2`, `HTAssumption.toAssumption` | Done (derived from Theorem 2 of the note) |
 | Note Theorem 1 (corrected Theorem 5 of HT) | `BewleyEconomy.bubble_necessity` | Done |
-| Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Stated |
+| Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Done (existence by a monotone backward iteration instead of nested compact sets) |
 | Note Lemma 3.1 (sufficiency in the Bewley model) | `Bewley/Optimality.lean` | To do |
 | HT Proposition 4 (Bewley equilibrium system) | `Bewley/Optimality.lean` | To do (may stay as a definition) |
 | Note Lemma 4.1 (optimality of the young) | `OLG/Utility.lean` | To do |
