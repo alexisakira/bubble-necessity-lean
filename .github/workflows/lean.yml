@@ -1,0 +1,20 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Installs elan, downloads the Mathlib cache, and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+      # Lists every result with the Lean theorems that prove it and checks their axioms.
+      # Results still proved with `sorry` show up as errors; this step is not
+      # required to pass until all results are proved.
+      - name: Check paper results
+        continue-on-error: true
+        run: lake env lean PaperResults.lean

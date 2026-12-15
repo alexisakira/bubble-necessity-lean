@@ -20,10 +20,11 @@ Machine-checked proofs (Lean 4 + Mathlib) of the results in
 | `BubbleNecessity/Bewley/Counterexample.lean` | Proposition 3.2 of the note; Theorem 5 of HT is false |
 | `ROADMAP.md` | Status of every result, and modeling choices |
 | `PaperResults.lean` | Lists each result with the Lean theorems that prove it, and checks their axioms |
+| `.github/workflows/lean.yml` | CI: builds the project and runs `PaperResults.lean` on every push |
 
 ## How to build (Windows)
 
-Use a folder outside Dropbox (for example `C:\lean\bubble_necessity`): the build folder
+Clone the repository (https://github.com/alexisakira/bubble_necessity_lean) into a folder outside Dropbox, for example `C:\lean\bubble_necessity`: the build folder
 `.lake\` is several GB. In PowerShell:
 
 ```
