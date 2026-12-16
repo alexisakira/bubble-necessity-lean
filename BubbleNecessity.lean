@@ -2,6 +2,10 @@ import BubbleNecessity.Common.Bubble
 import BubbleNecessity.Common.BubbleCharacterization
 import BubbleNecessity.Common.GrowthRate
 import BubbleNecessity.AutarkyTrap
+import BubbleNecessity.Examples.LogUtility
+import BubbleNecessity.Examples.Textbook
+import BubbleNecessity.Examples.TwoSector
+import BubbleNecessity.Examples.CES
 import BubbleNecessity.OLG.Model
 import BubbleNecessity.OLG.Necessity
 import BubbleNecessity.OLG.Utility

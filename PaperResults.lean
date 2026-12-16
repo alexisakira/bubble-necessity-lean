@@ -33,6 +33,11 @@ elab "#paper " label:str names:ident* : command => do
 /-! HT, Section II -/
 #paper "HT Lemma 1" fundValue_lt_iff_summable isBubbleless_iff_not_summable
 
+/-! HT, Section 3 (examples) -/
+#paper "HT Proposition 1" TextbookEconomy.proposition_1 isLogOptimal_one_iff isBubbly_iff_summable
+#paper "HT Proposition 2" TwoSectorEconomy.proposition_2
+#paper "HT Proposition 3" CESEconomy.proposition_3
+
 /-! Note, Section 2 -/
 #paper "lem:trap" autarky_trap_bound autarky_trap
 

@@ -12,6 +12,10 @@ Machine-checked proofs (Lean 4 + Mathlib) of the results in
 | `BubbleNecessity/Common/Bubble.lean` | No-arbitrage, fundamental value, bubbleless prices |
 | `BubbleNecessity/Common/BubbleCharacterization.lean` | Lemma 1 of HT (Montrucchio): with `P_t > 0`, a bubble iff `∑ D_t/P_t < ∞` |
 | `BubbleNecessity/Common/GrowthRate.lean` | `G_d = limsup D_t^{1/t}`; bubbly, fundamental, asymptotically bubbly (Definitions 1, 2 of HT) |
+| `BubbleNecessity/Examples/LogUtility.lean` | The young with Cobb–Douglas utility save `β w` |
+| `BubbleNecessity/Examples/Textbook.lean` | Proposition 1 of HT |
+| `BubbleNecessity/Examples/TwoSector.lean` | Proposition 2 of HT |
+| `BubbleNecessity/Examples/CES.lean` | Proposition 3 of HT |
 | `BubbleNecessity/AutarkyTrap.lean` | Lemma 2.1 of the note (autarky trap) |
 | `BubbleNecessity/OLG/Model.lean` | OLG model in reduced form: forward rates `f_t`, pricing equation (14) of HT, Assumption 2 of the note |
 | `BubbleNecessity/OLG/Necessity.lean` | Lemma 5.1 and Theorem 2 of the note; Theorem 2 of HT |
