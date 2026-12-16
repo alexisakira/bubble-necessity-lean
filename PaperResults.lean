@@ -42,7 +42,7 @@ elab "#paper " label:str names:ident* : command => do
 #paper "lem:trap" autarky_trap_bound autarky_trap
 
 /-! Note, Section 3 -/
--- #paper "lem:sufficiency" (to do)
+#paper "Note Lemma 3.1 (sufficiency)" BewleyEconomy.lemma_3_1
 #paper "prop:counterexample" counterexample HT_theorem_5_false cex_autarkyRate
 #paper "thm:bewley2" BewleyEconomy.bubble_necessity
 

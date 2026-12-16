@@ -15,7 +15,7 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | HT Theorem 2 | `OLGEconomy.HT_theorem_2`, `HTAssumption.toAssumption` | Done (derived from Theorem 2 of the note) |
 | Note Theorem 1 (corrected Theorem 5 of HT) | `BewleyEconomy.bubble_necessity` | Done |
 | Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Done (existence by a monotone backward iteration instead of nested compact sets) |
-| Note Lemma 3.1 (sufficiency in the Bewley model) | `Bewley/Optimality.lean` | To do |
+| Note Lemma 3.1 (sufficiency in the Bewley model) | `Bewley/Optimality.lean` | Done (`lemma_3_1` in `Bewley/Optimality.lean`: i.i.d. shocks on a general probability space; proof by a pointwise tangent bound plus independence, no concavity of `V_t` needed)
 | HT Proposition 4 (Bewley equilibrium system) | `Bewley/Optimality.lean` | To do (may stay as a definition) |
 | HT Lemmas A6, A7 (wealth bounds) | `InvestmentEconomy.wealth_ge`, `InvestmentEconomy.wealth0_ge` | Done |
 | Perron–Frobenius (Horn–Johnson 8.3.1, 8.4.4), as used in Lemma A7 | `exists_pos_left_eigenvector`, `norm_le_of_pos_left_eigenvector`, `specRad_eq_of_pos_left_eigenvector` | Done (not in Mathlib; Collatz–Wielandt proof) |
