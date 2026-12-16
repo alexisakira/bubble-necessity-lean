@@ -35,7 +35,7 @@ Machine-checked proofs (Lean 4 + Mathlib) of the results in
 
 ## How to build (Windows)
 
-Clone the repository (https://github.com/alexisakira/bubble_necessity_lean) into a folder outside Dropbox, for example `C:\lean\bubble_necessity`: the build folder
+Clone the repository (https://github.com/alexisakira/bubble-necessity-lean) into a folder outside Dropbox, for example `C:\lean\bubble_necessity`: the build folder
 `.lake\` is several GB. In PowerShell:
 
 ```
