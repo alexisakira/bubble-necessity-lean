@@ -19,8 +19,8 @@ nested-compact-sets argument of the note by a monotone limit.
 Main results:
 * `cex`: the economy.
 * `counterexample`: Proposition 3.2 of the note, for equilibrium paths in the sense of
-  Proposition 4 of HT. (That these paths are equilibria with optimizing agents is Lemma 3.1 of
-  the note, to do.)
+  Proposition 4 of HT. That agents optimize along this path is `cex_optimal`
+  (`Bewley/CounterexampleOptimality.lean`), by Lemma 3.1 of the note.
 * `HT_theorem_5_false`: Theorem 5 of HT, as stated, is false.
 * `cex_autarkyRate`: the autarky interest rate of the example is `40/27 > G_d = 1`.
 -/

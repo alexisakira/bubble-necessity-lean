@@ -14,5 +14,6 @@ import BubbleNecessity.Bewley.Model
 import BubbleNecessity.Bewley.Necessity
 import BubbleNecessity.Bewley.Counterexample
 import BubbleNecessity.Bewley.Optimality
+import BubbleNecessity.Bewley.CounterexampleOptimality
 import BubbleNecessity.Common.PerronFrobenius
 import BubbleNecessity.Investment.Necessity

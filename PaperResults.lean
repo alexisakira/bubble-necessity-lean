@@ -43,6 +43,7 @@ elab "#paper " label:str names:ident* : command => do
 
 /-! Note, Section 3 -/
 #paper "Note Lemma 3.1 (sufficiency)" BewleyEconomy.lemma_3_1
+#paper "Note Proposition 3.2: agents optimize" cex_optimal cex_lemma_3_1_hyps BewleyEconomy.shocks_infinitePi
 #paper "prop:counterexample" counterexample HT_theorem_5_false cex_autarkyRate
 #paper "thm:bewley2" BewleyEconomy.bubble_necessity
 
