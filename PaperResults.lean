@@ -50,3 +50,8 @@ elab "#paper " label:str names:ident* : command => do
 #paper "thm:OLG" OLGEconomy.bubble_necessity
 #paper "HT Theorem 2" OLGEconomy.HT_theorem_2 OLGEconomy.HTAssumption.toAssumption
 #paper "thm:OLG, utility form" UtilityOLG.bubble_necessity UtilityOLG.isPricePath_of_isEquilibrium
+
+/-! HT, Section 4.2 (Bewley model with investment shocks) -/
+#paper "HT Lemmas A6, A7" InvestmentEconomy.wealth_ge InvestmentEconomy.wealth0_ge
+#paper "Perron–Frobenius (HJ 8.3.1, 8.4.4)" exists_pos_left_eigenvector norm_le_of_pos_left_eigenvector specRad_eq_of_pos_left_eigenvector
+#paper "HT Theorem 4" InvestmentEconomy.HT_theorem_4 InvestmentEconomy.bubble_necessity

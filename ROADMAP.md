@@ -17,6 +17,11 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Done (existence by a monotone backward iteration instead of nested compact sets) |
 | Note Lemma 3.1 (sufficiency in the Bewley model) | `Bewley/Optimality.lean` | To do |
 | HT Proposition 4 (Bewley equilibrium system) | `Bewley/Optimality.lean` | To do (may stay as a definition) |
+| HT Lemmas A6, A7 (wealth bounds) | `InvestmentEconomy.wealth_ge`, `InvestmentEconomy.wealth0_ge` | Done |
+| Perron–Frobenius (Horn–Johnson 8.3.1, 8.4.4), as used in Lemma A7 | `exists_pos_left_eigenvector`, `norm_le_of_pos_left_eigenvector`, `specRad_eq_of_pos_left_eigenvector` | Done (not in Mathlib; Collatz–Wielandt proof) |
+| HT Theorem 4 (Bewley model with investment shocks) | `InvestmentEconomy.HT_theorem_4` | Done (equilibrium in reduced form: wealth law (A17) and `P_t ≥ β W_{0t}`) |
+| HT Theorem 3 (Diamond model) | none | Not formalized: superseded by Pham and Toda; see https://github.com/alexisakira/tirole_lean |
+| HT Propositions 1–3 (examples of §3) | | To do |
 | Note Lemma 4.1 (optimality of the young) | `isOptimal_one_iff` (with `QuasiconcaveOn.hasFDerivAt_nonneg`) | Done (differentiability of `U_t` suffices; HT assumes C¹) |
 | HT Theorem 1 (existence), with the note's repairs | `UtilityOLG.exists_equilibrium`, `UtilityOLG.foc_of_isEquilibrium` | Done (needs `D_t > 0` infinitely often, as in the note) |
 | Note Theorem 2 for economies with utility functions | `UtilityOLG.bubble_necessity`, `UtilityOLG.isPricePath_of_isEquilibrium` | Done (equilibria with `P_t ≥ 0` satisfy (14) of HT with `f_t = 1/M_t(a_t ·, a_t ·)`) |

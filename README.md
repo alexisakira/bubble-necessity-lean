@@ -20,6 +20,8 @@ Machine-checked proofs (Lean 4 + Mathlib) of the results in
 | `BubbleNecessity/Bewley/Model.lean` | Bewley model with preference shocks: `ℛ`, `g`, equilibrium paths (Proposition 4 of HT) |
 | `BubbleNecessity/Bewley/Necessity.lean` | Theorem 1 of the note (corrected Theorem 5 of HT) |
 | `BubbleNecessity/Bewley/Counterexample.lean` | Proposition 3.2 of the note; Theorem 5 of HT is false |
+| `BubbleNecessity/Common/PerronFrobenius.lean` | Spectral radius; the part of the Perron–Frobenius theorem used by HT (not in Mathlib) |
+| `BubbleNecessity/Investment/Necessity.lean` | Bewley model with investment shocks: Lemmas A6, A7 and Theorem 4 of HT |
 | `ROADMAP.md` | Status of every result, and modeling choices |
 | `PaperResults.lean` | Lists each result with the Lean theorems that prove it, and checks their axioms |
 | `.github/workflows/lean.yml` | CI: builds the project and runs `PaperResults.lean` on every push |
@@ -47,3 +49,8 @@ lake env lean PaperResults.lean
 ## Dependencies
 
 * Mathlib (tag v4.35.0).
+
+## Not formalized here
+
+Theorem 3 of HT (Diamond model) is not formalized here: it is superseded by Pham and Toda, whose
+Lean proofs are at https://github.com/alexisakira/tirole_lean.
