@@ -4,6 +4,8 @@ import BubbleNecessity.Common.GrowthRate
 import BubbleNecessity.AutarkyTrap
 import BubbleNecessity.OLG.Model
 import BubbleNecessity.OLG.Necessity
+import BubbleNecessity.OLG.Utility
+import BubbleNecessity.OLG.Existence
 import BubbleNecessity.Bewley.Model
 import BubbleNecessity.Bewley.Necessity
 import BubbleNecessity.Bewley.Counterexample

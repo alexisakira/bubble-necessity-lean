@@ -17,8 +17,9 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Done (existence by a monotone backward iteration instead of nested compact sets) |
 | Note Lemma 3.1 (sufficiency in the Bewley model) | `Bewley/Optimality.lean` | To do |
 | HT Proposition 4 (Bewley equilibrium system) | `Bewley/Optimality.lean` | To do (may stay as a definition) |
-| Note Lemma 4.1 (optimality of the young) | `OLG/Utility.lean` | To do |
-| HT Theorem 1 (existence), with the note's repairs | `OLG/Existence.lean` | To do |
+| Note Lemma 4.1 (optimality of the young) | `isOptimal_one_iff` (with `QuasiconcaveOn.hasFDerivAt_nonneg`) | Done (differentiability of `U_t` suffices; HT assumes C¹) |
+| HT Theorem 1 (existence), with the note's repairs | `UtilityOLG.exists_equilibrium`, `UtilityOLG.foc_of_isEquilibrium` | Done (needs `D_t > 0` infinitely often, as in the note) |
+| Note Theorem 2 for economies with utility functions | `UtilityOLG.bubble_necessity`, `UtilityOLG.isPricePath_of_isEquilibrium` | Done (equilibria with `P_t ≥ 0` satisfy (14) of HT with `f_t = 1/M_t(a_t ·, a_t ·)`) |
 
 ## Modeling choices to confirm
 
@@ -30,7 +31,8 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
    primitive, with `f_t ≥ 0`. Equilibrium prices are sequences with `0 ≤ P_t ≤ a_t` and,
    when `P_t < a_t`, `f_t(1 - p_t, z_t) P_t = P_{t+1} + D_{t+1}` (eq. (14) of HT). The case
    `P_t = a_t` of (14) is not imposed, which makes the necessity theorem slightly stronger.
-   The link to utility functions (Assumption 1 of HT, Lemma 4.1 of the note) comes later.
+   `OLG/Existence.lean` links this to utility functions: equilibria with nonnegative prices
+   satisfy (14), so the necessity theorem applies to them (`UtilityOLG.bubble_necessity`).
 3. **Uniformity.** The necessity theorems give `ε` (or `m`) and `T` before the equilibrium,
    as in the note: `∃ ε T, ∀ P, equilibrium → ∀ t ≥ T, P_t ≥ ε a_t`.
 4. **Bubbly** (Definition 1 of HT) is stated for positive prices, with the gross return

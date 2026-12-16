@@ -42,10 +42,11 @@ elab "#paper " label:str names:ident* : command => do
 #paper "thm:bewley2" BewleyEconomy.bubble_necessity
 
 /-! Note, Section 4 -/
--- #paper "lem:A1" (to do)
--- #paper "HT Theorem 1 (existence)" (to do)
+#paper "lem:A1" isOptimal_one_iff QuasiconcaveOn.hasFDerivAt_nonneg
+#paper "HT Theorem 1 (existence)" UtilityOLG.exists_equilibrium UtilityOLG.foc_of_isEquilibrium
 
 /-! Note, Section 5 -/
 #paper "lem:lowrate" OLGEconomy.low_rate
 #paper "thm:OLG" OLGEconomy.bubble_necessity
 #paper "HT Theorem 2" OLGEconomy.HT_theorem_2 OLGEconomy.HTAssumption.toAssumption
+#paper "thm:OLG, utility form" UtilityOLG.bubble_necessity UtilityOLG.isPricePath_of_isEquilibrium

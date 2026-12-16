@@ -15,6 +15,8 @@ Machine-checked proofs (Lean 4 + Mathlib) of the results in
 | `BubbleNecessity/AutarkyTrap.lean` | Lemma 2.1 of the note (autarky trap) |
 | `BubbleNecessity/OLG/Model.lean` | OLG model in reduced form: forward rates `f_t`, pricing equation (14) of HT, Assumption 2 of the note |
 | `BubbleNecessity/OLG/Necessity.lean` | Lemma 5.1 and Theorem 2 of the note; Theorem 2 of HT |
+| `BubbleNecessity/OLG/Utility.lean` | Utility functions (Assumption 1 of HT and of the note); Lemma 4.1 of the note (optimality of the young) |
+| `BubbleNecessity/OLG/Existence.lean` | Theorem 1 of HT (existence of equilibrium) with the repairs of §4 of the note; necessity theorem for economies with utility functions |
 | `BubbleNecessity/Bewley/Model.lean` | Bewley model with preference shocks: `ℛ`, `g`, equilibrium paths (Proposition 4 of HT) |
 | `BubbleNecessity/Bewley/Necessity.lean` | Theorem 1 of the note (corrected Theorem 5 of HT) |
 | `BubbleNecessity/Bewley/Counterexample.lean` | Proposition 3.2 of the note; Theorem 5 of HT is false |
