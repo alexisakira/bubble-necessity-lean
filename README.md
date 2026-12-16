@@ -2,7 +2,7 @@
 
 Machine-checked proofs (Lean 4 + Mathlib) of the results in
 
-* Hirano and Toda (2025), "Bubble Necessity Theorem", *Journal of Political Economy* ("HT").
+* Hirano and Toda (2025), "[Bubble Necessity Theorem](https://doi.org/10.1086/732528)", *Journal of Political Economy* ("HT").
 * Hirano and Toda, "[Bubble Necessity Theorem: Corrigendum and Simplified Proof](https://alexisakira.github.io/files/note_necessity.pdf)" ("the note").
 
 ## Folder structure
