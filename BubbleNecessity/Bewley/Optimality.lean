@@ -279,22 +279,22 @@ lemma κ_pos (hP : ∀ t, 0 < P t) (t : ℕ) : 0 < E.κ P t :=
   div_pos (mul_pos E.β_pos (add_pos_of_pos_of_nonneg (hP _) (E.D_nonneg _)))
     (mul_pos (hP t) (E.A_pos _))
 
-lemma wstar_pos (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E.θH) (t : ℕ) :
+lemma wstar_pos (hP : ∀ t, 0 < P t) (hθbar : ∀ t, 0 < θbar t) (t : ℕ) :
     0 < E.wstar P θbar t :=
-  rpow_pos_of_pos (div_pos (θbar_pos hθbar t) (κ_pos (E := E) hP t)) _
+  rpow_pos_of_pos (div_pos (hθbar t) (κ_pos (E := E) hP t)) _
 
 lemma continuous_cstar (t : ℕ) : Continuous (E.cstar P θbar t) :=
   ((continuous_id.div_const _).rpow_const fun _ => Or.inr (by have := E.γ_pos; positivity)).min
     continuous_const
 
-lemma cstar_pos (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E.θH) (t : ℕ) {y : ℝ}
+lemma cstar_pos (hP : ∀ t, 0 < P t) (hθbar : ∀ t, 0 < θbar t) (t : ℕ) {y : ℝ}
     (hy : y ∈ Icc E.θL E.θH) : 0 < E.cstar P θbar t y :=
   lt_min (rpow_pos_of_pos (div_pos (lt_of_lt_of_le E.θL_pos hy.1) (κ_pos (E := E) hP t)) _)
     (wstar_pos hP hθbar t)
 
 lemma cstar_le (t : ℕ) (y : ℝ) : E.cstar P θbar t y ≤ E.wstar P θbar t := min_le_right _ _
 
-lemma continuousOn_hstar (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E.θH) (t : ℕ) :
+lemma continuousOn_hstar (hP : ∀ t, 0 < P t) (hθbar : ∀ t, 0 < θbar t) (t : ℕ) :
     ContinuousOn (E.hstar P θbar t) (Icc E.θL E.θH) := by
   have hc := (continuous_cstar (E := E) (P := P) (θbar := θbar) t).continuousOn
     (s := Icc E.θL E.θH)
@@ -324,12 +324,12 @@ lemma integral_gmarg (hP : ∀ t, 0 < P t)
 
 /-- Pointwise bound: the period payoff of any admissible choice is at most the candidate's plus
 `(g_t(θ) - 1/A_t)(w - w*_t)`. -/
-lemma bracket_le (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E.θH) (t : ℕ) {y w c : ℝ}
+lemma bracket_le (hP : ∀ t, 0 < P t) (hθbar : ∀ t, 0 < θbar t) (t : ℕ) {y w c : ℝ}
     (hy : y ∈ Icc E.θL E.θH) (hcw : c ≤ w) (hc : ConsOK E.γ c) :
     y * crra E.γ c + E.κ P t * (w - c) - w / E.A t ≤
       E.hstar P θbar t y + (E.gmarg P θbar t y - 1 / E.A t) * (w - E.wstar P θbar t) := by
   have hκ := κ_pos (E := E) hP t
-  have hθb := θbar_pos hθbar t
+  have hθb := hθbar t
   have hy0 : 0 < y := lt_of_lt_of_le E.θL_pos hy.1
   have h := period_le E.γ_pos hκ hy0 hθb hcw hc
   have hg : max (y * ((θbar t / E.κ P t) ^ (1 / E.γ)) ^ (-E.γ)) (E.κ P t) = E.gmarg P θbar t y := by
@@ -380,7 +380,7 @@ lemma J_eq (hP : ∀ t, 0 < P t) {p : Plan Ω} (hp : E.Feasible ℙ θ P p) (T :
 
 /-- The key inequality: `E[θ_t u(c_t) + κ_t (w_t - c_t) - w_t / A_t] ≤ V*_t` for every
 feasible plan. -/
-lemma integral_bracket_le (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E.θH)
+lemma integral_bracket_le (hP : ∀ t, 0 < P t) (hθbar : ∀ t, 0 < θbar t)
     (h34a : ∀ t, E.A (t + 1) * P t = E.β * E.A t * E.liq (θbar t) * (P (t + 1) + E.D (t + 1)))
     {p : Plan Ω} (hp : E.Feasible ℙ θ P p) (t : ℕ) :
     ∫ ω, bracket (E := E) (θ := θ) P p t ω ∂ℙ ≤ E.Vstar P θbar t := by
@@ -426,7 +426,7 @@ lemma Feasible.integral_x_nonneg {p : Plan Ω} (hp : E.Feasible ℙ θ P p) (T :
   integral_nonneg_of_ae (by filter_upwards [(hp T).2.1] with ω h using h.2.1)
 
 /-- The candidate plan is feasible. -/
-lemma candidate_feasible (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E.θH) :
+lemma candidate_feasible (hP : ∀ t, 0 < P t) (hθbar : ∀ t, 0 < θbar t) :
     E.Feasible ℙ θ P (E.candidate θ P θbar) := by
   intro t
   have hc := (continuous_cstar (E := E) (P := P) (θbar := θbar) t).continuousOn
@@ -457,14 +457,15 @@ theorem lemma_3_1 (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E
       ∀ p, E.Feasible ℙ θ P p →
         limsup (fun T => (E.J ℙ θ P x0 p T : EReal)) atTop ≤
           (((P 0 + E.D 0) * x0 / E.A 0 + ∑' t, E.β ^ t * E.Vstar P θbar t : ℝ) : EReal) := by
+  have hθbar0 : ∀ t, 0 < θbar t := fun t => θbar_pos hθbar t
   set C := (P 0 + E.D 0) * x0 / E.A 0
   set S : ℕ → ℝ := fun T => ∑ t ∈ Finset.range (T + 1), E.β ^ t * E.Vstar P θbar t
   have hS_lim : Tendsto S atTop (𝓝 (∑' t, E.β ^ t * E.Vstar P θbar t)) :=
     hsum.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
-  have hcand := candidate_feasible hS hP hθbar
+  have hcand := candidate_feasible hS hP hθbar0
   -- the candidate attains `V*_t` in each period
   have hVc : ∀ t, ∫ ω, bracket (E := E) (θ := θ) P (E.candidate θ P θbar) t ω ∂ℙ =
-      E.Vstar P θbar t := fun t => (hS.integrable_comp t (continuousOn_hstar hP hθbar t)).2
+      E.Vstar P θbar t := fun t => (hS.integrable_comp t (continuousOn_hstar hP hθbar0 t)).2
   refine ⟨hcand, ?_, fun p hp => ?_⟩
   · -- the boundary term vanishes
     set e : ℕ → ℝ := fun T => E.β ^ T * E.κ P T * P T *
@@ -478,7 +479,7 @@ theorem lemma_3_1 (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E
           (by
             filter_upwards [hS.ae_mem T] with ω hy
             exact div_le_div_of_nonneg_right
-              (by linarith [cstar_pos hP hθbar T hy]) (hP T).le)
+              (by linarith [cstar_pos hP hθbar0 T hy]) (hP T).le)
         simpa using this
       refine ⟨mul_nonneg hk (Feasible.integral_x_nonneg hcand T), ?_⟩
       calc e T ≤ E.β ^ T * E.κ P T * P T * (E.wstar P θbar T / P T) :=
@@ -501,7 +502,7 @@ theorem lemma_3_1 (hP : ∀ t, 0 < P t) (hθbar : ∀ t, θbar t ∈ Icc E.θL E
           (hP T).le) (Feasible.integral_x_nonneg hp T)
       have h2 : ∑ t ∈ Finset.range (T + 1), E.β ^ t * ∫ ω, bracket (E := E) (θ := θ) P p t ω ∂ℙ ≤
           S T := Finset.sum_le_sum fun t _ =>
-        mul_le_mul_of_nonneg_left (integral_bracket_le hS hP hθbar h34a hp t)
+        mul_le_mul_of_nonneg_left (integral_bracket_le hS hP hθbar0 h34a hp t)
           (pow_nonneg E.β_pos.le _)
       linarith
     calc limsup (fun T => (E.J ℙ θ P x0 p T : EReal)) atTop

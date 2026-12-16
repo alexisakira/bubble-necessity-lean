@@ -16,7 +16,7 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | Note Theorem 1 (corrected Theorem 5 of HT) | `BewleyEconomy.bubble_necessity` | Done |
 | Note Proposition 3.2 (counterexample) | `counterexample`, `HT_theorem_5_false`, `cex_autarkyRate` | Done (existence by a monotone backward iteration instead of nested compact sets); agents optimize along the path (`cex_optimal`, via Lemma 3.1) |
 | Note Lemma 3.1 (sufficiency in the Bewley model) | `Bewley/Optimality.lean` | Done (`lemma_3_1` in `Bewley/Optimality.lean`: i.i.d. shocks on a general probability space; proof by a pointwise tangent bound plus independence, no concavity of `V_t` needed) |
-| HT Proposition 4 (Bewley equilibrium system) | `Bewley/Optimality.lean` | To do (may stay as a definition) |
+| HT Proposition 4 (Bewley equilibrium system) | `Bewley/Proposition4.lean` | Lighter version done: given (34a), market clearing ⇔ (36) (`proposition_4_clearing`); if the threshold plan is optimal, (34a) holds (`proposition_4_foc`, by a one-period deviation and continuity of ℛ). Not formalized: common wealth across agents and the derivation of the threshold rule |
 | HT Lemmas A6, A7 (wealth bounds) | `InvestmentEconomy.wealth_ge`, `InvestmentEconomy.wealth0_ge` | Done |
 | Perron–Frobenius (Horn–Johnson 8.3.1, 8.4.4), as used in Lemma A7 | `exists_pos_left_eigenvector`, `norm_le_of_pos_left_eigenvector`, `specRad_eq_of_pos_left_eigenvector` | Done (not in Mathlib; Collatz–Wielandt proof) |
 | HT Theorem 4 (Bewley model with investment shocks) | `InvestmentEconomy.HT_theorem_4` | Done (equilibrium in reduced form: wealth law (A17) and `P_t ≥ β W_{0t}`) |
@@ -50,4 +50,4 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
    `θ̄_t ∈ [θ_L, θ_H]`, (36) of HT, and (34a) of HT in the form
    `A_{t+1} P_t = β A_t ℛ(θ̄_t)(P_{t+1} + D_{t+1})`. Lemma 3.1 of the note (`Bewley/Optimality.lean`)
    shows that such a path, with its candidate plan, is optimal for agents; the converse
-   (Proposition 4 of HT) is not formalized.
+   (Proposition 4 of HT) is formalized in a lighter version (`Bewley/Proposition4.lean`).

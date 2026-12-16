@@ -26,6 +26,7 @@ Machine-checked proofs (Lean 4 + Mathlib) of the results in
 | `BubbleNecessity/Bewley/Counterexample.lean` | Proposition 3.2 of the note; Theorem 5 of HT is false |
 | `BubbleNecessity/Bewley/Optimality.lean` | Lemma 3.1 of the note: the conditions of Proposition 4 of HT are sufficient for optimality |
 | `BubbleNecessity/Bewley/CounterexampleOptimality.lean` | Agents optimize along the counterexample path; a canonical i.i.d. shock space |
+| `BubbleNecessity/Bewley/Proposition4.lean` | Proposition 4 of HT, lighter version: market clearing ⇔ (36); optimality of the threshold plan ⇒ (34a) |
 | `BubbleNecessity/Common/PerronFrobenius.lean` | Spectral radius; the part of the Perron–Frobenius theorem used by HT (not in Mathlib) |
 | `BubbleNecessity/Investment/Necessity.lean` | Bewley model with investment shocks: Lemmas A6, A7 and Theorem 4 of HT |
 | `ROADMAP.md` | Status of every result, and modeling choices |
