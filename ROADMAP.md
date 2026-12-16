@@ -20,7 +20,7 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | HT Lemmas A6, A7 (wealth bounds) | `InvestmentEconomy.wealth_ge`, `InvestmentEconomy.wealth0_ge` | Done |
 | Perron–Frobenius (Horn–Johnson 8.3.1, 8.4.4), as used in Lemma A7 | `exists_pos_left_eigenvector`, `norm_le_of_pos_left_eigenvector`, `specRad_eq_of_pos_left_eigenvector` | Done (not in Mathlib; Collatz–Wielandt proof) |
 | HT Theorem 4 (Bewley model with investment shocks) | `InvestmentEconomy.HT_theorem_4` | Done (equilibrium in reduced form: wealth law (A17) and `P_t ≥ β W_{0t}`) |
-| HT Theorem 3 (Diamond model) | none | Not formalized: superseded by Pham and Toda; see https://github.com/alexisakira/tirole_lean |
+| HT Theorem 3 (Diamond model) | none | Not formalized: superseded by Pham and Toda; see https://github.com/alexisakira/tirole-lean |
 | HT Proposition 1 (textbook economy) | `TextbookEconomy.proposition_1` | Done (with `isLogOptimal_one_iff`: the young save `β w`) |
 | HT Proposition 2 (two sectors with land) | `TwoSectorEconomy.proposition_2` | Done (firms maximize profits; existence, `w_t = G_1^t`, `P_t = β G_1^t`, bubble) |
 | HT Proposition 3 (CES, stock market bubble) | `CESEconomy.proposition_3` | Done for `σ ≠ 1` (where the CES formula is defined); `r_t, w_t` are the partial derivatives of `F` |

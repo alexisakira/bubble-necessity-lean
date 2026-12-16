@@ -60,4 +60,4 @@ lake env lean PaperResults.lean
 ## Not formalized here
 
 Theorem 3 of HT (Diamond model) is not formalized here: it is superseded by Pham and Toda, whose
-Lean proofs are at https://github.com/alexisakira/tirole_lean.
+Lean proofs are at https://github.com/alexisakira/tirole-lean.
