@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite the paper below."
+title: 'Lean proofs for "Bubble Necessity Theorem"'
+type: software
+authors:
+  - family-names: Toda
+    given-names: "Alexis Akira"
+repository-code: "https://github.com/alexisakira/bubble-necessity-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - economics
+preferred-citation:
+  type: article
+  title: "Bubble Necessity Theorem"
+  authors:
+    - family-names: Hirano
+      given-names: "Tomohiro"
+    - family-names: Toda
+      given-names: "Alexis Akira"
+  journal: "Journal of Political Economy"
+  year: 2025
+  doi: "10.1086/732528"
+  volume: 133
+  issue: 1
+  start: 111
+  end: 145
+references:
+  - type: unpublished
+    title: "Bubble Necessity Theorem: Corrigendum and Simplified Proof"
+    authors:
+      - family-names: Hirano
+        given-names: "Tomohiro"
+      - family-names: Toda
+        given-names: "Alexis Akira"
+    year: 2026
+    url: "https://alexisakira.github.io/files/note_necessity.pdf"
