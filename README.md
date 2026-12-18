@@ -51,7 +51,6 @@ assumption is spelled out in the Lean files, with comments that follow the paper
 | `BubbleNecessity/Common/PerronFrobenius.lean` | Spectral radius; the part of the Perron–Frobenius theorem used by HT (not in Mathlib) |
 | `BubbleNecessity/Investment/Necessity.lean` | Bewley model with investment shocks: Lemmas A6, A7 and Theorem 4 of HT |
 | `ROADMAP.md` | Status of every result, and modeling choices |
-| `LICENSE` | Apache License 2.0 |
 | `PaperResults.lean` | Lists each result, in paper order, with the Lean theorems that prove it, and checks their axioms |
 | `.github/workflows/lean.yml` | CI: builds the project and runs `PaperResults.lean` on every push |
 | `CITATION.cff` | How to cite (GitHub's "Cite this repository" button) |
